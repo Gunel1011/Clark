@@ -1,0 +1,97 @@
+@use "../variables";
+@use "../mixins";
+
+.hero {
+
+  height: 100vh;
+
+  .container {
+    .row {
+      .hero-img {
+        background: url("../img/bg_2.png.webp") center;
+        background-size: cover;
+        width: 666px;
+        height: 100vh;
+      }
+      .hero-content {
+        width: calc(100% - 666px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        .hello {
+          font: 600 14px "Poppins";
+          letter-spacing: 3px;
+          margin: 15px 0;
+          color: variables.$orangeColor;
+        }
+        .hero-title {
+          font: 800 60px "Poppins";
+          width: 500px;
+          line-height: 1.2;
+          color: variables.$whiteColor;
+          span {
+            color: variables.$orangeColor;
+          }
+        }
+        .btn {
+          transition: 0.4s ease;
+          @include mixins.primarybtn(
+            variables.$primaryColor,
+            variables.$orangeColor
+          );
+          &.black {
+            @include mixins.primarybtn(
+              variables.$whiteColor,
+              variables.$transparentColor
+            );
+            border: 1px solid #ffffff4b;
+          }
+          font-size: 12px;
+          font-weight: 550;
+          letter-spacing: 2px;
+        }
+        .btn:hover {
+          background-color: variables.$orangeHovercolor;
+          color: variables.$whiteColor;
+        }
+      }
+      .hero-btn {
+        margin-top: 16px;
+      }
+    }
+  }
+}
+
+@media (max-width: 918px) {
+  .hero {
+    .container {
+      width: 95%;
+      .row {
+        flex-direction: column;
+        position: relative;
+
+        z-index: 5;
+        .hero-content {
+          width: 100%;
+          height: 100%;
+          position: absolute;
+
+          align-items: center;
+          justify-content: center;
+          background: linear-gradient(#00000053, #00000050);
+          z-index: 5;
+          .hero-title {
+            text-align: center;
+            width: 100%;
+            font-size: 40px;
+          }
+        }
+
+        .hero-img {
+          width: 100%;
+          object-fit: cover;
+        }
+      }
+    }
+  }
+}

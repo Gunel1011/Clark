@@ -1,0 +1,150 @@
+@use "../variables";
+@use "../mixins";
+
+.footer {
+  // background-color: variables.$primaryColor;
+  height: 90vh;
+  .container {
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 60px;
+      .footer-about {
+        .footer-about-title {
+          color: variables.$whiteColor;
+          font: 600 22px "Poppins";
+        }
+        .footer-about-tagline {
+          font: 400 16px "Poppins";
+          color: variables.$grayColor;
+          width: 250px;
+          line-height: 1.7;
+          margin-top: 20px;
+        }
+      }
+      .links-footer {
+        .footer-clark-title {
+          color: variables.$whiteColor;
+          font: 600 22px "Poppins";
+        }
+        .footer-clark-nav {
+          .footer-clark-list {
+            .footer-list-item {
+              transition: 0.5s ease;
+              margin: 15px 0;
+              a {
+                color: variables.$grayColor;
+                font: 500 16px "Poppins";
+                transition: 0.5s ease;
+              }
+            }
+            .footer-list-item:hover {
+              a,
+              i {
+                color: variables.$orangeHovercolor;
+              }
+            }
+          }
+        }
+      }
+      .footer-link {
+        .footer-link-title {
+          color: variables.$whiteColor;
+          font: 600 22px "Poppins";
+        }
+        .footer-link-list {
+          .footer-link-item {
+            margin: 15px 0;
+            transition: 0.5s ease;
+
+            a {
+              color: variables.$grayColor;
+              font: 500 16px "Poppins";
+              transition: 0.5s ease;
+            }
+            i {
+              color: variables.$grayColor;
+              font-size: 16px;
+              transition: 0.5s ease;
+            }
+          }
+
+          .footer-link-item:hover {
+            a,
+            i {
+              color: variables.$orangeHovercolor;
+            }
+          }
+        }
+      }
+
+      .footer-link {
+        .question-list-item {
+          width: 300px;
+          margin: 20px 0;
+          i {
+            color: variables.$whiteColor;
+            font-size: 20px;
+            margin-right: 10px;
+          }
+          a {
+            color: variables.$grayColor;
+            line-height: 1.7;
+          }
+        }
+      }
+    }
+    .footer-icons {
+      display: flex;
+      gap: 15px;
+      a {
+        background-color: variables.$palegrayColor;
+        padding: 15px;
+        border-radius: 50%;
+
+        i {
+          color: variables.$grayColor;
+          font-size: 25px;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 918px) {
+  .footer {
+    height: fit-content;
+
+    .container {
+      width: 95%;
+
+      .footer-content {
+        flex-direction: column;
+        .footer-about {
+          .footer-about-title {
+            font-size: 22px;
+          }
+          .footer-about-tagline {
+            width: 100%;
+            margin: 20px 0;
+          }
+        }
+        .links-footer {
+          .footer-clark-title {
+            font-size: 22px;
+            margin-bottom: 20px;
+          }
+        }
+
+        .footer-link {
+          .question-list-item {
+            width: 100%;
+            a {
+              width: 100%;
+            }
+          }
+        }
+      }
+    }
+  }
+}

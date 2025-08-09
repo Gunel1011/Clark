@@ -1,0 +1,134 @@
+@use "../variables";
+@use "../mixins";
+
+.about {
+  height: 100vh;
+  .container {
+    .row {
+      padding-top: 70px;
+      .about-img {
+        width: 45%;
+        height: 90vh;
+        img {
+          width: 100%;
+          height: 90vh;
+          object-fit: cover;
+        }
+      }
+      .about-content {
+        display: flex;
+        flex-direction: column;
+        width: 45%;
+        margin-top: 20px;
+        .about-content-title {
+          .about-title {
+            color: variables.$whiteColor;
+            font: 700 50px "Poppins";
+            position: relative;
+            z-index: 2;
+          }
+          .about-shadow {
+            position: absolute;
+            color: variables.$palegrayColor;
+            font: 900 90px "Poppins";
+            top: 10px;
+            left: -15px;
+          }
+          .regelialia {
+            color: variables.$grayColor;
+            font: 500 16px "Poppins";
+            margin-top: 40px;
+          }
+        }
+        .about-person-content {
+          margin-top: 40px;
+          width: 70%;
+          display: flex;
+          justify-content: space-between;
+          .about-user {
+            .about-user-title {
+              color: variables.$whiteColor;
+              font: 600 16px "Poppins";
+              margin: 15px 0;
+            }
+          }
+          .about-user-info {
+            .about-user-title {
+              color: variables.$grayColor;
+              font: 500 16px "Poppins";
+              margin: 15px 0;
+              a {
+                color: variables.$grayColor;
+                font: 500 16px "Poppins";
+                margin: 15px 0;
+              }
+            }
+          }
+        }
+        .about-project {
+          .about-complete {
+            color: variables.$whiteColor;
+            font: 400 20px "Poppins";
+            margin: 20px 0;
+            span {
+              color: variables.$orangeColor;
+            }
+          }
+
+          .btn {
+            transition: 1s ease;
+            font: 500 15px "Poppins";
+            @include mixins.primarybtn(
+              variables.$primaryColor,
+              variables.$orangeColor
+            );
+          }
+          .btn:hover {
+            background-color: variables.$orangeHovercolor;
+            color: variables.$whiteColor;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 918px) {
+  .about {
+    height: fit-content;
+    .container {
+      width: 95%;
+      .row {
+        .about-img {
+          display: none;
+        }
+        .about-content {
+          .about-content-title {
+            .about-title {
+              font-size: 38px;
+              .about-shadow {
+                display: none;
+              }
+            }
+            .regelialia {
+              margin: 20px 0;
+            }
+          }
+          width: 100%;
+          .about-person-content {
+            width: 90%;
+          }
+          .about-project {
+            .about-complete {
+              font-weight: 600;
+            }
+            .btn {
+              text-transform: uppercase;
+              font: 500 12px "Poppins";
+            }
+          }
+        }
+      }
+    }
+  }
+}

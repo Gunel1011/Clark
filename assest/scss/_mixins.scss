@@ -1,0 +1,8 @@
+@use "./variables";
+@mixin primarybtn($text,$bg){
+    border: 0;
+    color:$text;
+    background-color:$bg;
+    padding: 16px 20px;
+    border-radius: 30px;
+}

@@ -1,0 +1,113 @@
+@use "../variables";
+.header {
+  width: 100%;
+  height: 75px;
+  background-color: variables.$primaryColor;
+  position: fixed;
+  z-index: 10;
+
+  .container {
+    .row {
+      justify-content: space-between;
+      align-items: center;
+      height: 75px;
+      .logo {
+        a {
+          color: variables.$whiteColor;
+          font: 900 24px "Poppins";
+          text-transform: uppercase;
+        }
+      }
+      .navbar {
+        .nav-list {
+          display: flex;
+          gap: 40px;
+          .list-item a span::after {
+            content: "";
+            display: block;
+            width: 0;
+            height: 2px;
+            background-color: variables.$orangeColor;
+            transition: 0.5s ease;
+            position: absolute;
+            left: 50%;
+          }
+          .list-item a:hover span::after {
+            width: 100%;
+            left: 0;
+          }
+          .list-item {
+            a {
+              color: variables.$whiteColor;
+              font: 500 16px "Poppins";
+              display: block;
+
+              span {
+                position: relative;
+              }
+            }
+          }
+        }
+
+        label {
+          display: none;
+          flex-direction: column;
+          span {
+            background-color: variables.$grayColor;
+            height: 2px;
+            width: 25px;
+            margin: 2px 0;
+            border-radius: 10px;
+          }
+        }
+        input {
+          display: none;
+        }
+        .menu-text {
+          color: #fff;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 918px) {
+  .header {
+    position: relative;
+    .container {
+      width: 95%;
+      .row {
+        .logo a {
+          font-size: 30px;
+        }
+        .navbar {
+          .nav-list {
+            width: 100%;
+            display: none;
+            flex-direction: column;
+            position: absolute;
+            left: 0;
+            top: 100%;
+            z-index: 9;
+            background-color: variables.$primaryColor;
+            gap: 0;
+            .list-item {
+              padding: 18px 10px;
+
+              width: 100%;
+              a {
+                font-size: 20px;
+              }
+            }
+          }
+          label {
+            display: flex;
+          }
+          #menu:checked ~ .nav-list {
+            display: flex;
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,100 @@
+@use "../variables";
+@use "../mixins";
+
+.grid {
+  padding-top: 70px;
+  .container {
+    width: 95%;
+    .skills-content-title {
+      display: flex;
+      justify-content: center;
+      flex-direction: column;
+      align-items: center;
+      height: 80vh;
+
+      .skills-title {
+        color: variables.$whiteColor;
+        font: 700 50px "Poppins";
+        z-index: 2;
+        position: relative;
+      }
+      .skills-shadow {
+        position: absolute;
+        color: variables.$palegrayColor;
+        font: 900 90px "Poppins";
+        top: 0;
+        left: -10%;
+      }
+
+      .skills-regelialia {
+        color: variables.$grayColor;
+        font: 500 16px "Poppins";
+        margin-top: 40px;
+        text-align: center;
+        width: 80%;
+      }
+    }
+    .img-box {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      gap: 5px;
+      grid-template-areas:
+        "imgTwo imgTwo imgTwo"
+        "imgOne imgFour imgFive"
+        "imgSix imgSeven imgSeven"
+        "imgEight imgThree imgNine";
+      img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+      }
+
+      img:nth-child(1) {
+        grid-area: imgOne;
+      }
+      img:nth-child(2) {
+        grid-area: imgTwo;
+      }
+      img:nth-child(3) {
+        grid-area: imgThree;
+      }
+      img:nth-child(4) {
+        grid-area: imgFour;
+      }
+      img:nth-child(5) {
+        grid-area: imgFive;
+      }
+      img:nth-child(6) {
+        grid-area: imgSix;
+      }
+      img:nth-child(7) {
+        grid-area: imgSeven;
+      }
+      img:nth-child(8) {
+        grid-area: imgEight;
+      }
+      img:nth-child(9) {
+        grid-area: imgNine;
+      }
+    }
+  }
+}
+
+@media (max-width: 918px) {
+  .grid {
+    .container {
+      .skills-content-title {
+        .skills-title {
+          .skills-shadow {
+            display: none;
+          }
+        }
+        .skills-regelialia {
+          width: 100%;
+          text-align: start;
+        }
+      }
+    }
+  }
+}

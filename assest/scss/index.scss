@@ -1,0 +1,13 @@
+@use "./base";
+// components
+
+@use "./components/header";
+
+// pages
+@use "./pages/hero";
+@use "./pages/about";
+@use "./pages/resume";
+@use "./pages/services";
+@use "./pages/skills";
+@use "./pages/grid";
+@use "./components/footer";
